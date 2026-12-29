@@ -1,0 +1,35 @@
+{
+  "certaudit": "1.0.0",
+  "detection": {
+    "total": 9,
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "tn": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "rules_covered": [
+      "expired",
+      "expiring-soon",
+      "long-validity",
+      "missing-san",
+      "self-signed",
+      "weak-key",
+      "weak-signature"
+    ],
+    "ok": true
+  },
+  "trap": {
+    "cases": 6,
+    "passed": 6,
+    "ok": true,
+    "detail": {
+      "expiry_boundary_in": true,
+      "expiry_boundary_out": true,
+      "ca_not_selfsigned_leaf": true,
+      "expired_not_also_expiring": true,
+      "ec_key_not_weak": true,
+      "wildcard_reported": true
+    }
+  }
+}

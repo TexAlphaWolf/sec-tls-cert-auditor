@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "certaudit"
+version = "1.0.0"
+description = "Audit TLS/X.509 certificates: expiry, weak keys, weak signatures, self-signed, long validity."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Luca Tessitore" }]
+dependencies = ["cryptography>=42"]
+
+[project.optional-dependencies]
+measure = ["matplotlib>=3.8"]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "matplotlib>=3.8",
+]
+
+[project.scripts]
+certaudit = "certaudit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/certaudit"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=certaudit --cov-report=term-missing --cov-fail-under=90"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+omit = ["*/certaudit/netfetch.py"]
